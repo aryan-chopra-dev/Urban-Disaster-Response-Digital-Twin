@@ -1,0 +1,10 @@
+name: "Mass Casualty Event"
+incident_volume_multiplier: 3.5
+incident_severity_distribution:
+  high: 0.60
+  medium: 0.30
+  low: 0.10
+hospital_capacity: 0.50
+ambulance_capacity_pct: 0.40
+resource_availability_pct: 0.50
+traffic_congestion_multiplier: 1.6

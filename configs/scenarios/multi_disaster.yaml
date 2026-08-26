@@ -1,0 +1,10 @@
+name: "Multi-Disaster Compound Event"
+compound_types: ["flood", "fire", "mass_casualty"]
+rainfall_multiplier: 2.2
+fire_severity_multiplier: 2.0
+incident_multiplier: 3.0
+hospital_capacity: 0.40
+fire_units_availability_pct: 0.50
+ambulance_capacity_pct: 0.45
+traffic_congestion_multiplier: 2.2
+road_closures_count: 8

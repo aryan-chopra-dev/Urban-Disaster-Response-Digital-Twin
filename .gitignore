@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Databases & Cache
+mlflow.db
+mlruns/
+cache/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# System / IDE
+.agents/
+.gemini/
+.idea/
+.vscode/
+app.log
+*.log
+
+# Models
+models/artifacts/
+models/preprocessors/
+models/metrics/
+data/raw/
+data/interim/
+data/processed/

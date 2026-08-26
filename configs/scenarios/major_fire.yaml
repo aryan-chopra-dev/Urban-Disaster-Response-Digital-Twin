@@ -1,0 +1,9 @@
+name: "Major Fire"
+fire_severity_multiplier: 2.2
+wind_speed_m_s: 18.5
+available_fire_units_pct: 0.60
+road_closures_count: 3
+traffic_congestion_multiplier: 1.4
+incident_multiplier: 1.5
+hospital_capacity: 0.90
+resource_availability_pct: 0.70

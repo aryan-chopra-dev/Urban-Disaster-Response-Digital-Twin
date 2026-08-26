@@ -1,0 +1,8 @@
+name: "Flash Flood"
+rainfall_multiplier: 2.5
+flood_probability_base: 0.8
+road_closures_count: 5
+traffic_congestion_multiplier: 1.8
+incident_multiplier: 2.0
+hospital_capacity: 0.85
+resource_availability_pct: 0.75

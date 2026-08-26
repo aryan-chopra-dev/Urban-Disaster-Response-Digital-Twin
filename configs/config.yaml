@@ -1,0 +1,84 @@
+db:
+  host: "localhost"
+  port: 5432
+  user: "postgres"
+  password: "postgrespassword"
+  database: "urban_disaster_twin"
+
+data:
+  version: "1.0"
+  raw_dir: "d:/Projects/Urban-Disaster-Response-Digital-Twin/data/raw"
+  interim_dir: "d:/Projects/Urban-Disaster-Response-Digital-Twin/data/interim"
+  processed_dir: "d:/Projects/Urban-Disaster-Response-Digital-Twin/data/processed"
+  
+  ingestion:
+    start_date: "2024-01-01"
+    end_date: "2024-12-31"
+    tlc_year: 2024
+    # Socrata endpoint for NYC 311
+    nyc_311_url: "https://data.cityofnewyork.us/resource/erm2-nwe9.json"
+    # NOAA endpoint
+    noaa_base_url: "https://www.ncei.noaa.gov/cdo-web/api/v2"
+    # NYC taxi zones geojson/csv mapping
+    taxi_zones_url: "https://d37gvrvc0wt4s1.cloudfront.net/misc/taxi_zones.zip"
+
+models:
+  save_dir: "d:/Projects/Urban-Disaster-Response-Digital-Twin/models"
+  random_seed: 42
+  
+  classification:
+    test_size: 0.2
+    models:
+      logistic_regression:
+        max_iter: 1000
+      random_forest:
+        n_estimators: 100
+        max_depth: 10
+      xgboost:
+        n_estimators: 100
+        max_depth: 6
+        learning_rate: 0.1
+        
+  forecasting:
+    lstm:
+      input_size: 15
+      hidden_size: 64
+      num_layers: 2
+      output_size: 1
+      epochs: 20
+      learning_rate: 0.001
+      batch_size: 32
+
+  nlp:
+    transformer_model: "distilbert-base-uncased"
+    max_len: 128
+    batch_size: 16
+    epochs: 3
+    learning_rate: 2e-5
+
+  vision:
+    model_name: "efficientnet_b3"
+    img_size: 224
+    batch_size: 16
+    epochs: 5
+    learning_rate: 1e-4
+
+  graph:
+    gcn:
+      hidden_dim: 32
+      epochs: 50
+      learning_rate: 0.01
+
+  rl:
+    total_timesteps: 100000
+    learning_rate: 0.0003
+    batch_size: 64
+    gamma: 0.99
+
+simulation:
+  time_step_minutes: 60
+  duration_hours: 24
+  hospital_capacity: 0.8
+  fire_units_limit: 10
+  ambulance_units_limit: 15
+  police_units_limit: 12
